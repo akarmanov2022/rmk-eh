@@ -1,0 +1,226 @@
+[keyboard]
+name = "Ergohaven OP36 RUEN"
+product_name = "OP36 RUEN"
+vendor_id = 0xE126
+product_id = 0x0036
+manufacturer = "Ergohaven"
+chip = "nrf52840"
+
+[host]
+vial_enabled = true
+unlock_keys = [[0, 4], [0, 3]]
+
+[layout]
+rows = 6
+cols = 6
+layers = 16
+# op36: 3 rows x 5+5 cols = 30 + 3+3 thumb = 36 total
+# Left: rows 0-2 (cols 0-4 main, col5 = thumb)
+# Right: rows 3-5 (cols 0-4 main, col5 = thumb)
+matrix_map = """
+(0,4) (0,3) (0,2) (0,1) (0,0)    (3,0) (3,1) (3,2) (3,3) (3,4)
+(1,4) (1,3) (1,2) (1,1) (1,0)    (4,0) (4,1) (4,2) (4,3) (4,4)
+(2,4) (2,3) (2,2) (2,1) (2,0)    (5,0) (5,1) (5,2) (5,3) (5,4)
+            (0,5) (1,5) (2,5)    (5,5) (4,5) (3,5)
+"""
+
+# RUEN bilingual mod — ported from ergohaven-zmk-config/config/op36_ruen.keymap.
+# Layers 0 (En) and 1 (Ru) are scancode-identical base layers: the Ru layer renders
+# Cyrillic only because the host OS input source is switched to Russian. The base-layer
+# switch is native (TO(0)/TO(1)); the OS language is synced by the LangSwitchController
+# (src/lang_switch.rs), which also wraps the symbol layer in English while on the Ru base
+# (ZMK's `sym_act`). Home-row mods (MT) are kept on the base layers; on sym/nav/adjust the
+# plain key is used where the tap value is a shifted/consumer code that MT() cannot wrap.
+
+[[layer]]
+name = "En"
+keys = """
+Q           W           E           R            T              Y     U            I           O           P
+MT(A,LGui)  MT(S,LAlt)  MT(D,LCtrl) MT(F,LShift) G              H     MT(J,RShift) MT(K,RCtrl) MT(L,LAlt)  MT(Semicolon,RGui)
+Z           X           C           V            B              N     M            Comma       Dot         Quote
+                        Backspace   MO(3)        Space          Enter MO(2)        Tab
+"""
+
+[[layer]]
+name = "Ru"
+# Identical scancodes to En; the OS is in Russian and the LangSwitchController wraps MO(2).
+keys = """
+Q           W           E           R            T              Y     U            I           O           P
+MT(A,LGui)  MT(S,LAlt)  MT(D,LCtrl) MT(F,LShift) G              H     MT(J,RShift) MT(K,RCtrl) MT(L,LAlt)  MT(Semicolon,RGui)
+Z           X           C           V            B              N     M            Comma       Dot         Quote
+                        Backspace   MO(3)        Space          Enter MO(2)        Tab
+"""
+
+[[layer]]
+name = "Sym"
+keys = """
+SHIFTED(Kc3) SHIFTED(Comma) Equal              SHIFTED(Dot)  Grave          SHIFTED(Kc6) SHIFTED(Quote)       SHIFTED(Minus) Quote                SHIFTED(Slash)
+Backslash    SHIFTED(Kc9)   Minus              SHIFTED(Kc0)  SHIFTED(Equal) SHIFTED(Kc5) SHIFTED(LeftBracket) Semicolon      SHIFTED(RightBracket) SHIFTED(Kc1)
+Comma        SHIFTED(Kc8)   SHIFTED(Semicolon) Slash         SHIFTED(Kc4)   SHIFTED(Kc2) SHIFTED(Grave)       LeftBracket    RightBracket          Dot
+                            _                  MO(4)         _              _            No                   _
+"""
+
+[[layer]]
+name = "Nav"
+keys = """
+Kc1     Kc2     Kc3     Kc4     Kc5            Kc6      Kc7   Kc8       Kc9      Kc0
+Escape  LAlt    LCtrl   LShift  Enter          Left     Down  Up        Right    PrintScreen
+TO(0)   Home    Insert  End     Delete         CapsLock No    PageDown  PageUp   TO(1)
+                _       No      _              _        MO(4) _
+"""
+
+[[layer]]
+name = "Adjust"
+keys = """
+Bootloader F1    F2      F3      F4             User0           User1        User2          User3          User7
+LGui       F5    F6      F7      F8             OutputBluetooth AudioVolDown AudioMute      AudioVolUp     RGui
+No         F9    F10     F11     F12            OutputUsb       MediaPrevTrack MediaPlayPause MediaNextTrack No
+                _       _       _              _               _            _
+"""
+
+[[layer]]
+name = "Game"
+keys = """
+Tab     Q       W       E       R              _     _     _     _     _
+LShift  A       S       D       F              _     _     _     _     _
+LCtrl   LAlt    X       C       V              _     _     _     _     _
+                MO(6)   MO(7)   Space          MO(6) Space _
+"""
+
+[[layer]]
+name = "GameNum"
+keys = """
+_       Kc7     Kc8     Kc9     Kc0            _     _     _     _     _
+Escape  Kc4     Kc5     Kc6     Enter          _     _     _     _     _
+_       Kc1     Kc2     Kc3     _              _     _     _     _     _
+                _       _       _              _     _     _
+"""
+
+[[layer]]
+name = "GameRight"
+keys = """
+O       I       U       Y       T              _     _     _     _     _
+L       K       J       H       G              _     _     _     _     _
+Dot     Comma   M       N       B              _     _     _     _     _
+                RightBracket LeftBracket _     Enter _     _
+"""
+
+[[layer]]
+name = "RuAdd"
+# Extra Cyrillic chars (х=[, ё=`, ъ=]); placeholder layer, not bound to an access key (as in ZMK).
+keys = """
+_       _       _       _       _              _     LeftBracket Grave RightBracket _
+_       _       _       _       _              _     _           _     _            _
+_       _       _       _       _              _     _           _     _            _
+                _       _       _              _     _           _
+"""
+
+# Home-row-mod / tap-hold behavior (approximates the ZMK hml/hmr "balanced" flavor).
+[behavior.morse]
+enable_flow_tap = true          # require-prior-idle: a recent tap forces the next key to tap
+prior_idle_time = "150ms"       # ZMK require-prior-idle-ms = 150
+hold_timeout = "280ms"          # ZMK tapping-term-ms = 280
+permissive_hold = true          # ZMK "balanced": hold resolves when another key is tapped while held
+unilateral_tap = true           # same-hand rolls resolve to tap (ZMK hold-trigger-key-positions = other hand)
+
+# Combos — ported from the ZMK combos{} block. Actions reference the base-layer key
+# actions at the original key positions; `layer` filters which base layer the combo is
+# active on (ZMK's `layers`). Multi-base combos are duplicated per base layer.
+[behavior.combo]
+timeout = "50ms"
+
+# х (RU_CYRILLIC_HA = '['), positions 6+7 (U+I), Ru base only
+[[behavior.combo.combos]]
+actions = ["U", "I"]
+output = "LeftBracket"
+layer = 1
+
+# ъ (RU_CYRILLIC_HARD_SIGN = ']'), positions 7+8 (I+O), Ru base only
+[[behavior.combo.combos]]
+actions = ["I", "O"]
+output = "RightBracket"
+layer = 1
+
+# cmben: E+R on the Ru base -> switch to En base (TO(0)); OS language follows via controller
+[[behavior.combo.combos]]
+actions = ["E", "R"]
+output = "TO(0)"
+layer = 1
+
+# cmbru: E+R on the En base -> switch to Ru base (TO(1)); OS language follows via controller
+[[behavior.combo.combos]]
+actions = ["E", "R"]
+output = "TO(1)"
+layer = 0
+
+# cmblock: S+D+F -> lock screen (LGui+LCtrl+Q). Active on both base layers (En, Ru).
+# NOTE: these are home-row-mod (MT) keys; combos over morse keys need hardware verification.
+[[behavior.combo.combos]]
+actions = ["MT(S,LAlt)", "MT(D,LCtrl)", "MT(F,LShift)"]
+output = "WM(Q,LGui|LCtrl)"
+layer = 0
+
+[[behavior.combo.combos]]
+actions = ["MT(S,LAlt)", "MT(D,LCtrl)", "MT(F,LShift)"]
+output = "WM(Q,LGui|LCtrl)"
+layer = 1
+
+# cmbgame: X+C+V -> toggle Game layer. Active on En, Ru and Game bases.
+[[behavior.combo.combos]]
+actions = ["X", "C", "V"]
+output = "TG(5)"
+layer = 0
+
+[[behavior.combo.combos]]
+actions = ["X", "C", "V"]
+output = "TG(5)"
+layer = 1
+
+[[behavior.combo.combos]]
+actions = ["X", "C", "V"]
+output = "TG(5)"
+layer = 5
+
+[ble]
+enabled = true
+# Battery ADC: P0_31 (AIN7), voltage divider 1564k/(806k+1564k)
+battery_adc_pin = "P0_31"
+adc_divider_measured = 782
+adc_divider_total = 1185
+
+[split]
+connection = "ble"
+
+[split.central]
+rows = 3
+cols = 6
+row_offset = 0
+col_offset = 0
+
+[split.central.matrix]
+row_pins = ["P1_09", "P0_05", "P0_09"]
+col_pins = ["P0_13", "P0_24", "P0_10", "P0_03", "P1_10", "P1_11"]
+
+[[split.peripheral]]
+rows = 3
+cols = 6
+row_offset = 3
+col_offset = 0
+
+[split.peripheral.matrix]
+row_pins = ["P1_09", "P0_05", "P1_10"]
+col_pins = ["P0_30", "P0_29", "P0_02", "P1_13", "P0_28", "P0_03"]
+
+[rmk]
+split_peripherals_num = 1
+combo_max_num = 32
+morse_max_num = 32
+macro_space_size = 2048
+ble_profiles_num = 5
+
+[storage]
+clear_storage = false
+
+# Prevent cargo from looking for a workspace above this directory
+[workspace]
+members = ["."]
